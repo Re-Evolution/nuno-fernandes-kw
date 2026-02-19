@@ -1,5 +1,5 @@
 {
-  "name": "nuno-fernandes-kw",
+  "name": "nuno-fernandes-consultor-imobiliario",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,11 @@
     "start": "next start"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.6.1",
+    "@vercel/speed-insights": "^1.3.1",
+    "framer-motion": "^12.34.2",
     "next": "16.1.6",
+    "next-intl": "^4.8.3",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },

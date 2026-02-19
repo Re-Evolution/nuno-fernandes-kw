@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nuno Fernandes | Keller Williams — Landing Page
 
-## Getting Started
+Site profissional para consultor imobiliário Nuno Fernandes, Keller Williams Lisboa.
 
-First, run the development server:
+## Stack
+
+- **Next.js 15** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** (animações)
+- **next-intl** (4 línguas: PT, EN, FR, DE)
+- **@vercel/analytics** + **@vercel/speed-insights**
+
+## Instalação
 
 ```bash
+npm install
+cp .env.local.example .env.local
+# Preencher variáveis em .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000) → redireciona para `/pt`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Desenvolvimento (http://localhost:3000)
+npm run build    # Build de produção
+npm run start    # Servidor de produção
+```
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+/app/
+  /[locale]/          → Páginas com i18n (pt, en, fr, de)
+    layout.tsx        → Layout com metadata, Header, Footer
+    page.tsx          → Homepage (orquestra secções)
+    /privacy/         → Política de Privacidade RGPD
+    /terms/           → Termos de Serviço
+  /api/
+    /lead-vendedor/   → POST — submissão formulário vendedor
+    /lead-comprador/  → POST — submissão formulário comprador
+  sitemap.ts          → Sitemap automático
+  robots.ts           → robots.txt
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+/components/
+  /sections/          → Secções da homepage
+  /ui/                → Componentes reutilizáveis
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+/data/
+  client-info.ts      → Dados do consultor
+  imoveis.ts          → Array de imóveis (editar para atualizar)
 
-## Deploy on Vercel
+/lib/
+  analytics.ts        → Helpers GA4
+  i18n.ts             → Configuração next-intl
+  navigation.ts       → Navegação tipada next-intl
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+/messages/
+  pt.json, en.json, fr.json, de.json
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+/docs/
+  AUTOMATIONS_SETUP.md
+  DEPLOYMENT.md
+  IMAGE_SETUP.md
+  USER_NOTES.md
+```
+
+## Variáveis de Ambiente
+
+| Variável | Descrição |
+|----------|-----------|
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 Measurement ID |
+| `MAKE_WEBHOOK_VENDEDOR` | URL webhook Make para leads vendedor |
+| `MAKE_WEBHOOK_COMPRADOR` | URL webhook Make para leads comprador |
+| `NEXT_PUBLIC_CALENDLY_URL` | URL Calendly para agendamento |
+
+## Deploy
+
+Ver [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) para instruções completas.
+
+## Automações
+
+Ver [docs/AUTOMATIONS_SETUP.md](docs/AUTOMATIONS_SETUP.md) para Make.com + Calendly.
+
+## Imagens
+
+Ver [docs/IMAGE_SETUP.md](docs/IMAGE_SETUP.md) para guia de substituição.
+
+## Pendentes
+
+Ver [docs/USER_NOTES.md](docs/USER_NOTES.md) para lista de items pendentes.
